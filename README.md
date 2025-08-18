@@ -19,4 +19,4 @@ streamlit run app.py
 
 ## Runtime
 
-Uses Python 3.10.13 (set in `runtime.txt` for Render compatibility)
+Uses Python 3.10.13
