@@ -9,6 +9,15 @@
 
 </div>
 
+## Problem statement
+
+Apps that react to a user's mood need to read emotion from a face, quickly and from an ordinary webcam.
+
+## Solution
+
+MoodMate takes a webcam frame or an uploaded photo, finds faces with OpenCV and cvlib, labels each face and
+shows the result with an emoji in a Streamlit app.
+
 ## ✨ Highlights
 
 - Webcam and image upload
@@ -36,6 +45,29 @@ streamlit run app.py
 
 Uses Python 3.10.13
 
+## Architecture
+
+```
+Streamlit (webcam / upload) -> OpenCV image -> cvlib face detection -> label per face
+  -> box + label drawn on the image -> emoji result
+```
+
+## Tech stack
+
+Python, Streamlit, OpenCV, cvlib, TensorFlow, NumPy, Pillow.
+
+## Results
+
+Face detection and labelling run on webcam frames and uploaded images in the browser.
+
+## Limitations and future work
+
+- The emotion label is currently a placeholder: `utils/detect_emotion.py` maps cvlib's gender prediction to
+  "Happy" or "Surprised". A real emotion model (for example a CNN trained on FER-2013) is the next step.
+
+
 ---
 
 <div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->
